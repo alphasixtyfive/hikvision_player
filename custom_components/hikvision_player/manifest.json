@@ -8,10 +8,10 @@
     "media_source"
   ],
   "documentation": "https://github.com/alphasixtyfive/hikvision_player",
-  "issue_tracker": "https://github.com/alphasixtyfive/hikvision_player/issues",
   "iot_class": "local_push",
+  "issue_tracker": "https://github.com/alphasixtyfive/hikvision_player/issues",
   "requirements": [
     "miniaudio==1.71"
   ],
-  "version": "0.1.1"
+  "version": "0.1.2"
 }
