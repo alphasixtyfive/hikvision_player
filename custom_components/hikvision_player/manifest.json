@@ -1,0 +1,17 @@
+{
+  "domain": "hikvision_player",
+  "name": "Hikvision Player",
+  "codeowners": [
+    "@alphasixtyfive"
+  ],
+  "dependencies": [
+    "media_source"
+  ],
+  "documentation": "https://github.com/alphasixtyfive/hikvision_player",
+  "issue_tracker": "https://github.com/alphasixtyfive/hikvision_player/issues",
+  "iot_class": "local_push",
+  "requirements": [
+    "miniaudio==1.71"
+  ],
+  "version": "0.1.0"
+}
