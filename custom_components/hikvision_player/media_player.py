@@ -19,6 +19,7 @@ from homeassistant.const import (
     CONF_PORT,
     CONF_USERNAME,
     STATE_IDLE,
+    STATE_PLAYING,
 )
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import config_validation as cv
@@ -129,7 +130,14 @@ class HikvisionPlayer(MediaPlayerEntity):
             self.hass,
             media_id,
         )
-        await self._client.async_play(media_url)
+        self._attr_state = STATE_PLAYING
+        self.async_write_ha_state()
+
+        try:
+            await self._client.async_play(media_url)
+        finally:
+            self._attr_state = STATE_IDLE
+            self.async_write_ha_state()
 
     async def async_media_stop(self) -> None:
         """Stop current playback."""
