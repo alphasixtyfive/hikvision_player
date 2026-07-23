@@ -2,9 +2,6 @@
 
 from __future__ import annotations
 
-from pathlib import Path
-from urllib.parse import unquote
-
 import voluptuous as vol
 
 from homeassistant.components import media_source
@@ -128,7 +125,7 @@ class HikvisionPlayer(MediaPlayerEntity):
             )
             media_id = sourced_media.url
 
-        media_url = self._local_media_path(media_id) or async_process_play_media_url(
+        media_url = async_process_play_media_url(
             self.hass,
             media_id,
         )
@@ -150,18 +147,8 @@ class HikvisionPlayer(MediaPlayerEntity):
         media_content_id: str | None = None,
     ) -> BrowseMedia:
         """Browse Home Assistant media sources."""
-        return await media_source.async_browse_media(self.hass, media_content_id)
-
-    def _local_media_path(self, media_id: str) -> str | None:
-        """Resolve Home Assistant /local media to a local file path."""
-        if not media_id.startswith("/local/"):
-            return None
-
-        www_dir = Path(self.hass.config.path("www")).resolve()
-        relative_path = unquote(media_id.removeprefix("/local/")).lstrip("/")
-        candidate = (www_dir / relative_path).resolve()
-
-        if not candidate.is_relative_to(www_dir) or not candidate.is_file():
-            return None
-
-        return str(candidate)
+        return await media_source.async_browse_media(
+            self.hass,
+            media_content_id,
+            content_filter=lambda item: item.media_content_type.startswith("audio/"),
+        )

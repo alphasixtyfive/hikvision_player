@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from pathlib import Path
 from typing import Iterable
 
 import miniaudio
@@ -13,17 +12,6 @@ TRAILING_SILENCE_SECONDS = 0.45
 _CLIP = 32635
 _SEG_AEND = (0x1F, 0x3F, 0x7F, 0xFF, 0x1FF, 0x3FF, 0x7FF, 0xFFF)
 _SEG_UEND = (0x3F, 0x7F, 0xFF, 0x1FF, 0x3FF, 0x7FF, 0xFFF, 0x1FFF)
-
-
-def decode_media_file(path: Path, codec: str) -> bytes:
-    """Decode a media file to camera-ready G.711 bytes."""
-    decoded = miniaudio.decode_file(
-        str(path),
-        output_format=miniaudio.SampleFormat.SIGNED16,
-        nchannels=1,
-        sample_rate=SAMPLE_RATE,
-    )
-    return encode_g711(decoded.samples, codec)
 
 
 def decode_media_bytes(data: bytes, codec: str) -> bytes:

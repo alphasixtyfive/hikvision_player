@@ -239,11 +239,11 @@ Remove passwords and private addresses before posting logs or XML.
 
 ### Media file is too large
 
-Remote media downloads are limited to 20 MB. Use short announcement files where possible.
+Media downloads are limited to 20 MB. Use short announcement files where possible.
 
 ### HTTPS devices
 
-The current implementation uses raw HTTP sockets to the Hikvision ISAPI port and is designed for local-network HTTP access. HTTPS support is not implemented.
+The integration currently connects to the Hikvision ISAPI port over local-network HTTP. HTTPS configuration is not implemented.
 
 ## Security Notes
 
